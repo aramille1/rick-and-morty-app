@@ -5,7 +5,6 @@ import {
   CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -14,13 +13,13 @@ import Link from 'next/link';
 import { Character, Episode } from '@/lib/types';
 
 interface CharacterDetailParams {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function CharacterDetail({ params }: CharacterDetailParams) {
-  const { id } = params;
+  const { id } = await params;
   const user: Character = await getUserById(id);
   const episodePromises = user.episode.map((ep: string) => getEpisodeByUrl(ep));
   const episodes: Episode[] = await Promise.all(episodePromises);

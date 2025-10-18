@@ -46,5 +46,5 @@ export interface ApiResponse<T> {
   results: T[];
 }
 
-export interface CharactersResponse extends ApiResponse<Character> {}
-export interface EpisodesResponse extends ApiResponse<Episode> {}
+export type CharactersResponse = ApiResponse<Character>;
+export type EpisodesResponse = ApiResponse<Episode>;
